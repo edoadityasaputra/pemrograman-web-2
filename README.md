@@ -629,7 +629,7 @@ APP_URL=https://domainmu.com/perpus_mikhb/public
 DB_HOST=localhost
 DB_NAME=datm7517_perpus_mikhb
 DB_USER=datm7517_user_sekolah
-DB_PASS=password_kamu
+DB_PASS=-
 DB_CHARSET=utf8mb4
 SESSION_LIFETIME=30
 ```
@@ -651,7 +651,7 @@ svgsvg
 
 **6. Login default**
 
-- URL: `https://datamikhb.my.id/public/perpus_mikhb/public/login.php`
+- URL: `https://datamikhb.my.id/perpus_mikhb/public/login.php`
 - Username: `admin`
 - Password: `password`
 
