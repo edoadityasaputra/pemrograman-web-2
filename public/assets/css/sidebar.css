@@ -1,0 +1,200 @@
+/* ============================================
+   Sidebar — E-Library MIKHB (Accordion)
+   ============================================ */
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  transition: transform 0.2s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ===== Header ===== */
+.sidebar-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.sidebar-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.sidebar-brand { display: flex; flex-direction: column; }
+.sidebar-brand-name { font-size: 14px; font-weight: 700; color: #fff; }
+.sidebar-brand-sub  { font-size: 11px; color: var(--sidebar-muted); }
+
+/* ===== Nav ===== */
+.sidebar-nav {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ===== Section ===== */
+.sidebar-section {
+  /* ⚠️ JANGAN tambah position/z-index/overflow di sini */
+}
+
+/* ===== Tombol section ===== */
+.sidebar-section-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--sidebar-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  text-align: left;
+}
+
+.sidebar-section-toggle:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+
+.sidebar-section-toggle > svg:first-child {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.sidebar-section-label {
+  flex: 1;
+}
+
+/* Arrow */
+.sidebar-section-arrow {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  opacity: 0.6;
+}
+
+.sidebar-section.is-open .sidebar-section-arrow {
+  transform: rotate(90deg);
+  opacity: 1;
+}
+
+/* ===== Submenu (buka-tutup) ===== */
+.sidebar-submenu {
+  display: none;                 /* ← default tersembunyi */
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0 0 0 8px;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sidebar-section.is-open .sidebar-submenu {
+  display: flex;                 /* ← tampil saat is-open */
+}
+
+/* ===== Link dasar ===== */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--sidebar-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--sidebar-hover);
+  color: #fff;
+}
+
+.sidebar-link.active {
+  background: var(--sidebar-active);
+  color: #fff;
+}
+
+.sidebar-link > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+.sidebar-link-text {
+  flex: 1;
+}
+
+/* ===== Link di submenu ===== */
+.sidebar-submenu .sidebar-link {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+/* Dot indicator */
+.sidebar-submenu .sidebar-link::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.sidebar-submenu .sidebar-link:hover::before,
+.sidebar-submenu .sidebar-link.active::before {
+  background: var(--primary);
+  transform: scale(1.3);
+}
+
+/* ===== Overlay (mobile) ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.sidebar-overlay.is-visible {
+  display: block;
+}
+
+/* ===== Scrollbar ===== */
+.app-sidebar::-webkit-scrollbar { width: 6px; }
+.app-sidebar::-webkit-scrollbar-track { background: transparent; }
+.app-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+.app-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}

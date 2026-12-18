@@ -1,0 +1,406 @@
+/* ============================================
+   Topbar — E-Library MIKHB
+   ============================================ */
+
+.app-topbar {
+  height: var(--topbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.topbar-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.topbar-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar-breadcrumb {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topbar-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.topbar-breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.topbar-page-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.topbar-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.topbar-icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+.topbar-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.topbar-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--surface);
+}
+
+/* ===== User Dropdown ===== */
+.topbar-user {
+  position: relative;
+}
+
+.topbar-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 5px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.topbar-user-btn:hover {
+  background: var(--surface-hover);
+}
+
+.topbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.topbar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topbar-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.3;
+}
+
+.topbar-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.topbar-user-role {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.topbar-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  display: none;
+  z-index: 60;
+}
+
+.topbar-dropdown.is-open {
+  display: block;
+  animation: dropdownIn 0.15s ease;
+}
+
+@keyframes dropdownIn {
+  from { transform: translateY(-4px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.topbar-dropdown-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.topbar-dropdown-header strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.topbar-dropdown-header span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.topbar-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topbar-dropdown-item:hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+.topbar-dropdown-item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.topbar-dropdown-item.danger {
+  color: var(--danger);
+}
+
+.topbar-dropdown-item.danger:hover {
+  background: var(--danger-bg);
+}
+
+.topbar-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .app-topbar {
+    padding: 0 16px;
+  }
+  .topbar-toggle {
+    display: grid;
+    place-items: center;
+  }
+  .topbar-user-info {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-page-title {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   Notifikasi Dropdown
+   ============================================ */
+.topbar-notif {
+  position: relative;
+}
+
+.topbar-notif-dropdown {
+  min-width: 360px;
+  max-width: 400px;
+  max-height: 480px;
+  overflow: hidden;
+  display: none;
+  padding: 0;
+}
+
+.topbar-notif-dropdown.is-open {
+  display: flex;
+  flex-direction: column;
+  animation: dropdownIn 0.15s ease;
+}
+
+.topbar-notif-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.topbar-notif-header strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.topbar-notif-header span {
+  font-size: 12px;
+}
+
+.topbar-notif-list {
+  overflow-y: auto;
+  max-height: 420px;
+}
+
+.topbar-notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+
+.topbar-notif-item:last-child {
+  border-bottom: none;
+}
+
+.topbar-notif-item:hover {
+  background: var(--surface-hover);
+}
+
+.topbar-notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topbar-notif-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.topbar-notif-item.info .topbar-notif-icon {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.topbar-notif-item.danger .topbar-notif-icon {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.topbar-notif-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-notif-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
+.topbar-notif-item.info .topbar-notif-title { color: var(--info); }
+.topbar-notif-item.danger .topbar-notif-title { color: var(--danger); }
+
+.topbar-notif-text {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 2px;
+  word-wrap: break-word;
+}
+
+.topbar-notif-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.topbar-notif-loading,
+.topbar-notif-empty {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .topbar-notif-dropdown {
+    min-width: 280px;
+    max-width: calc(100vw - 32px);
+  }
+}
