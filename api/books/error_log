@@ -1,0 +1,4 @@
+[29-Sep-2026 18:27:48 Asia/Jakarta] PHP Warning:  mysqli_stmt::bind_param(): Number of elements in type definition string doesn't match number of bind variables in /home/datm7517/public_html/perpus_mikhb/api/books/update.php on line 78
+[29-Sep-2026 18:28:17 Asia/Jakarta] PHP Warning:  mysqli_stmt::bind_param(): Number of elements in type definition string doesn't match number of bind variables in /home/datm7517/public_html/perpus_mikhb/api/books/update.php on line 78
+[29-Sep-2026 18:28:32 Asia/Jakarta] PHP Warning:  mysqli_stmt::bind_param(): Number of elements in type definition string doesn't match number of bind variables in /home/datm7517/public_html/perpus_mikhb/api/books/update.php on line 78
+[29-Sep-2026 18:28:46 Asia/Jakarta] PHP Warning:  mysqli_stmt::bind_param(): Number of elements in type definition string doesn't match number of bind variables in /home/datm7517/public_html/perpus_mikhb/api/books/update.php on line 78
